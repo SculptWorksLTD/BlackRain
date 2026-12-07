@@ -5,7 +5,10 @@ Sparatutto splatter ambientato a Trecate (NO). Trent'anni dopo la pioggia nera d
 ## Scarica
 Versione 5.2.0 (nuova app, molto più veloce):
 - **Windows**: [BlackRainInTrecate-Windows-Setup.exe](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Windows-Setup.exe) → doppio clic e segui l'installazione. Se compare "Windows ha protetto il PC": *Ulteriori informazioni* → *Esegui comunque*.
-- **Mac**: in arrivo (Apple Silicon e Intel). Intanto resta la versione precedente: [BlackRainInTrecate-Mac.zip](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Mac.zip).
+- **Mac con chip Apple (M1, M2, M3, M4…)**: [BlackRainInTrecate-Mac-AppleSilicon.dmg](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Mac-AppleSilicon.dmg)
+- **Mac con chip Intel**: [BlackRainInTrecate-Mac-Intel.dmg](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Mac-Intel.dmg)
+
+  Su Mac: apri il .dmg e trascina il gioco in *Applicazioni*. La prima volta: clic destro sul gioco → *Apri*; se il Mac lo blocca, vai in *Impostazioni di Sistema → Privacy e sicurezza* → *Apri comunque*. Non sai che chip hai? Menu  → *Informazioni su questo Mac*: "Apple M…" = chip Apple, "Intel" = chip Intel.
 
 F11 = schermo intero. Clic nella finestra per catturare il mouse, Esc per liberarlo.
 
