@@ -3,9 +3,11 @@
 Sparatutto splatter ambientato a Trecate (NO). Trent'anni dopo la pioggia nera del pozzo 24, il petrolio torna a piovere... e porta i mostri.
 
 ## Scarica
-Scarica (versione 5.1.0):
-- **Windows**: [BlackRainInTrecate-Windows.zip](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Windows.zip) → estrai e fai doppio clic sull'installer. Se compare "Windows ha protetto il PC": *Ulteriori informazioni* → *Esegui comunque*.
-- **Mac**: [BlackRainInTrecate-Mac.zip](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Mac.zip) → estrai e apri *Black Rain in Trecate*. La prima volta: clic destro → *Apri*.
+Versione 5.2.0 (nuova app, molto più veloce):
+- **Windows**: [BlackRainInTrecate-Windows-Setup.exe](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Windows-Setup.exe) → doppio clic e segui l'installazione. Se compare "Windows ha protetto il PC": *Ulteriori informazioni* → *Esegui comunque*.
+- **Mac**: in arrivo (Apple Silicon e Intel). Intanto resta la versione precedente: [BlackRainInTrecate-Mac.zip](https://github.com/SculptWorksLTD/blackrain/raw/main/downloads/BlackRainInTrecate-Mac.zip).
+
+F11 = schermo intero. Clic nella finestra per catturare il mouse, Esc per liberarlo.
 
 Il gioco si aggiorna da solo: quando esce una versione nuova compare un avviso con il tasto **AGGIORNA ORA**.
 
