@@ -1,0 +1,31 @@
+# Tiene su GitHub solo l'ultima versione del gioco.
+# Parte da sola quando il .pkg è stato caricato (procedura "pkg"), oppure a mano dal pulsante "Run workflow".
+# Non cancella niente se l'ultima versione non ha tutti e tre i file o non è quella scritta in update-unity.json.
+name: pulizia
+on:
+  workflow_run:
+    workflows: [pkg]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pulizia:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Cancella le versioni vecchie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          U=$(gh release view --json tagName --jq .tagName)
+          [ "$U" = "v$(jq -r .version update-unity.json)" ] || { echo "l'ultima release non è quella degli aggiornamenti"; exit 1; }
+          F=$(gh release view "$U" --json assets --jq '.assets[].name')
+          for f in BlackRainInTrecate-Mac.zip BlackRainInTrecate-Mac.pkg BlackRainInTrecate-Setup-Windows.exe; do grep -qx "$f" <<< "$F" || { echo "manca $f"; exit 1; }; done
+          gh release list --limit 200 --json tagName --jq '.[].tagName' | while read -r t; do
+            [ "$t" = "$U" ] || { gh release delete "$t" --yes --cleanup-tag < /dev/null; echo "cancellata $t"; }
+          done

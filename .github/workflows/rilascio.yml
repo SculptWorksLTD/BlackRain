@@ -1,0 +1,45 @@
+# Pubblica una nuova versione del gioco (Unity).
+# Si attiva quando arriva il ramo temporaneo "rilascio-tmp" con i pezzi dei due file:
+# li riunisce, controlla che siano integri, crea la release, aggiorna update-unity.json e cancella il ramo.
+name: rilascio
+on:
+  push:
+    branches: [rilascio-tmp]
+permissions:
+  contents: write
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: rilascio-tmp
+      - name: Riunisci e controlla
+        run: |
+          V=$(cat rilascio/versione.txt)
+          echo "V=$V" >> "$GITHUB_ENV"
+          mkdir out
+          cat rilascio/mac.* > out/BlackRainInTrecate-Mac.zip
+          cat rilascio/win.* > out/BlackRainInTrecate-Setup-Windows.exe
+          cd out && md5sum -c ../rilascio/md5.txt
+      - name: Crea la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete "v$V" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v$V" out/BlackRainInTrecate-Mac.zip out/BlackRainInTrecate-Setup-Windows.exe \
+            --target main --title "Black Rain in Trecate $V" --notes-file rilascio/note.txt
+      - name: Aggiorna il file degli aggiornamenti e cancella il ramo
+        run: |
+          NOTE=$(head -c 400 rilascio/note_brevi.txt)
+          git config user.name "rilascio-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          git checkout -B main origin/main
+          B="https://github.com/${GITHUB_REPOSITORY}/releases/download/v$V"
+          jq -n --arg v "$V" --arg n "$NOTE" --arg m "$B/BlackRainInTrecate-Mac.zip" --arg w "$B/BlackRainInTrecate-Setup-Windows.exe" \
+            '{version:$v, notes:$n, mac:$m, win:$w}' > update-unity.json
+          git add update-unity.json
+          git commit -m "Versione $V pubblicata" || true
+          git push origin main
+          git push origin --delete rilascio-tmp

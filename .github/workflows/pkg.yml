@@ -1,0 +1,25 @@
+# Aggiunge alla release l'installer per Mac (.pkg).
+# Si attiva quando arriva il ramo temporaneo "pkg-tmp" con i pezzi del .pkg: li riunisce, controlla, li carica e cancella il ramo.
+name: pkg
+on:
+  push:
+    branches: [pkg-tmp]
+permissions:
+  contents: write
+jobs:
+  pkg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pkg-tmp
+      - name: Riunisci, controlla e carica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat pkg/versione.txt)
+          mkdir out && cat pkg/pkg.* > out/BlackRainInTrecate-Mac.pkg
+          cd out && md5sum -c ../pkg/md5.txt && cd ..
+          for i in $(seq 1 30); do gh release view "v$V" >/dev/null 2>&1 && break; sleep 20; done
+          gh release upload "v$V" out/BlackRainInTrecate-Mac.pkg --clobber
+          git push origin --delete pkg-tmp
